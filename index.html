@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Royal Enfield Bikes</title>
+<title>Royal Enfield Showroom</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -17,11 +17,10 @@ font-family:'Poppins',sans-serif;
 }
 
 body{
-background:linear-gradient(to right,#1f1c2c,#928dab);
-min-height:100vh;
+background:#f4f6f9;
 }
 
-/* HEADER */
+/* NAVBAR */
 
 header{
 background:#111;
@@ -29,82 +28,139 @@ color:white;
 display:flex;
 justify-content:space-between;
 align-items:center;
-padding:15px 40px;
-box-shadow:0 5px 15px rgba(0,0,0,0.5);
+padding:18px 60px;
 }
 
-header h2{
-font-weight:600;
-letter-spacing:1px;
-}
-
-nav{
+.logo{
 display:flex;
-gap:30px;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+width:45px;
+height:45px;
+border-radius:50%;
 }
 
 nav a{
 color:white;
 text-decoration:none;
+margin-left:25px;
 font-weight:500;
 transition:0.3s;
 }
 
 nav a:hover{
-color:#ffb300;
+color:#ff6a00;
 }
 
-/* CARD CONTAINER */
+/* HERO SECTION */
 
-.container{
+.hero{
+height:70vh;
+background:url("images/banner.jpg") center/cover no-repeat;
 display:flex;
 justify-content:center;
-flex-wrap:wrap;
-gap:40px;
-padding:60px 20px;
+align-items:center;
+text-align:center;
+color:white;
+position:relative;
 }
 
-/* CARD DESIGN */
+.hero::after{
+content:"";
+position:absolute;
+background:rgba(0,0,0,0.6);
+top:0;
+left:0;
+width:100%;
+height:100%;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+}
+
+.hero h1{
+font-size:50px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+margin-bottom:20px;
+}
+
+.btn{
+padding:12px 28px;
+background:#ff6a00;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#e85d04;
+}
+
+/* BIKE SECTION */
+
+.section-title{
+text-align:center;
+margin:60px 0 30px;
+font-size:32px;
+color:#222;
+}
+
+.bike-container{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+padding:20px;
+}
 
 .card{
-width:260px;
+width:280px;
 background:white;
-border-radius:12px;
+border-radius:10px;
 overflow:hidden;
-box-shadow:0 8px 25px rgba(0,0,0,0.25);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
 transition:0.3s;
 text-align:center;
 }
 
 .card:hover{
 transform:translateY(-10px);
-box-shadow:0 15px 35px rgba(0,0,0,0.4);
 }
 
 .card img{
 width:100%;
 height:200px;
 object-fit:cover;
-transition:0.4s;
-}
-
-.card:hover img{
-transform:scale(1.05);
 }
 
 .card h3{
 margin-top:15px;
-color:#222;
 }
 
 .price{
 color:#ff6a00;
 font-weight:600;
-margin:8px 0;
+margin:10px 0;
 }
 
 .rating{
-margin-bottom:15px;
+margin-bottom:10px;
+}
+
+.card button{
+margin-bottom:20px;
 }
 
 /* OFFER BADGE */
@@ -113,28 +169,33 @@ margin-bottom:15px;
 position:fixed;
 bottom:40px;
 right:40px;
-width:170px;
-height:170px;
-border-radius:50%;
 background:linear-gradient(45deg,#ff512f,#dd2476);
+color:white;
+width:160px;
+height:160px;
+border-radius:50%;
 display:flex;
 justify-content:center;
 align-items:center;
 text-align:center;
-color:white;
 font-size:22px;
 font-weight:bold;
 animation:pulse 1s infinite alternate;
-box-shadow:0 10px 30px rgba(0,0,0,0.4);
 }
 
 @keyframes pulse{
-from{
-transform:scale(1);
+from{transform:scale(1);}
+to{transform:scale(1.1);}
 }
-to{
-transform:scale(1.1);
-}
+
+/* FOOTER */
+
+footer{
+margin-top:80px;
+background:#111;
+color:white;
+text-align:center;
+padding:25px;
 }
 
 </style>
@@ -144,28 +205,39 @@ transform:scale(1.1);
 
 <header>
 
-<div style="display:flex;align-items:center;gap:10px;">
-<img src="images/Royal Enfield Logo.jpg" style="width:45px;height:45px;border-radius:50%;">
+<div class="logo">
+<img src="images/Royal Enfield Logo.jpg">
 <h2>Royal Enfield</h2>
 </div>
 
 <nav>
 <a href="#">Home</a>
 <a href="#">Bikes</a>
-<a href="#">About</a>
+<a href="#">Accessories</a>
 <a href="#">Contact</a>
 <a href="#">Login</a>
 </nav>
 
 </header>
 
-<div class="container">
+<section class="hero">
+<div class="hero-content">
+<h1>Ride Pure. Ride Royal.</h1>
+<p>Explore the legendary Royal Enfield motorcycles</p>
+<button class="btn">Explore Bikes</button>
+</div>
+</section>
+
+<h2 class="section-title">Our Popular Bikes</h2>
+
+<div class="bike-container">
 
 <div class="card">
 <img src="images/GT650.avif">
-<h3>GT 650</h3>
+<h3>Continental GT 650</h3>
 <p class="price">₹4,00,000</p>
 <p class="rating">⭐⭐⭐⭐⭐</p>
+<button class="btn">Buy Now</button>
 </div>
 
 <div class="card">
@@ -173,6 +245,7 @@ transform:scale(1.1);
 <h3>Hunter 350</h3>
 <p class="price">₹2,00,000</p>
 <p class="rating">⭐⭐⭐⭐</p>
+<button class="btn">Buy Now</button>
 </div>
 
 <div class="card">
@@ -180,6 +253,7 @@ transform:scale(1.1);
 <h3>Roadster</h3>
 <p class="price">₹3,50,000</p>
 <p class="rating">⭐⭐⭐⭐⭐</p>
+<button class="btn">Buy Now</button>
 </div>
 
 </div>
@@ -187,6 +261,10 @@ transform:scale(1.1);
 <div class="offer">
 🔥 50% OFFER
 </div>
+
+<footer>
+<p>© 2026 Royal Enfield Showroom | Designed by Developer</p>
+</footer>
 
 </body>
 </html>
